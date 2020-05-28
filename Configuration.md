@@ -1,4 +1,4 @@
-## Configuring MQTT
+## Enabling & configuring MQTT
 
 MQTT is enabled by uncommenting the `- mqtt` line in the `docker-compose.yml` file. See the comment above
 the line in the file to be sure the right line is changed.
@@ -14,7 +14,7 @@ MQTT is configured using the _mqtt.conf_ file. The following properties are supp
 
 The only authentication method currently supported is basic.
 
-## Configuring Telegram
+## Enabling & configuring Telegram
 
 Telegram is enabled by uncommenting the `- telegram` line in the `docker-compose.yml` file. See the comment above
 the line in the file to be sure the right line is changed.
