@@ -41,4 +41,4 @@ detect motion and then fire notifications.
 
 ## Building this yourself
 
-Interested in building this locally? Check out the [CONTRIBUTING.md](https://github.com/danecreekphotography/node-deepstackai-trigger/CONTRIBUTING.md) guide for quick steps on how to clone and run in under five minutes.
+Interested in building this locally? Check out the [contributing guide](https://github.com/danecreekphotography/node-deepstackai-trigger/blob/master/CONTRIBUTING.md) for quick steps on how to clone and run in under five minutes.
