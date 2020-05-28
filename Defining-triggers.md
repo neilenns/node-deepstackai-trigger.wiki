@@ -1,5 +1,3 @@
-## Defining triggers
-
 The _trigger.conf_ file defines a list of triggers that fire when certain AI detection
 parameters are met. Triggers can call a web request url, send an MQTT event, and
 send an Telegram message when activated.
