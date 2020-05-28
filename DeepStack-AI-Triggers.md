@@ -1,5 +1,3 @@
-# DeepStack AI Triggers
-
 A Docker container that runs [DeepStack AI](https://deepstack.cc/) to process images from a watch
 folder and then fire web request calls, MQTT events, and Telegram messages if the image matches a
 defined list of triggers.
