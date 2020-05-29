@@ -1,5 +1,3 @@
-# Integrating with BlueIris
-
 [BlueIris](https://blueirissoftware.com/) security camera software and this project are an ideal match. Instead of cameras triggering alerts because spider webs floated in front of your cameras you can integrate BlueIris with this project and get local, reliable, AI motion detection for your security system.
 
 BlueIris has a ton of options so it can be challenging to know how to set it up to work with this project. These instructions will walk you through the process step by step.
