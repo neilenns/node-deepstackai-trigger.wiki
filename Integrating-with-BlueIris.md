@@ -3,18 +3,18 @@
 To get a video overview of the general approach watch [Build The BEST Security Camera NVR: Free Locally Processed AI Computer Vision with Blue Iris](https://www.youtube.com/watch?v=fwoonl5JKgo&t) by The Hook Up. It inspired this project and these instructions borrow heavily from the configuration options shown in the video. Timestamped links to the relevant portion of the video are included at each applicable step in this guide.
 
 These instructions are will walk you step by step through setting up a single camera so it can
-be triggered to record with a [webRequest handler](Defining-triggers.md#Defining-webRequest-handlers).
+be triggered to record with a [webRequest handler](https://github.com/danecreekphotography/node-deepstackai-trigger/wiki/Defining-triggers#defining-webrequest-handlers).
 Once you've set it up once you'll be happy you did it!
 
 Note that these steps assume you already have your web cameras configured to provide an RTSP HD main stream and SD substream. Explaining how to do that for every camera on the market is beyond the scope of this guide, however you can see the steps for doing it on a common IP camera interface in [The Hook Up's Video](https://youtu.be/fwoonl5JKgo?t=327)
 
 ## The overall process
 
-1. Create a folder to store recorded footage from the security cameras
-2. Create a folder to store low-resolution (SD) snapshots from the security cameras for AI analysis
-3. Configure the BlueIris webserver to accept local incoming requests from the AI system to trigger HD camera recording
-4. Configure SD cameras to record 24x7 and output probable motion snapshots when basic motion is detected
-5. Configure HD cameras to record when motion is detected by the AI system
+1. [Create a folder to store recorded footage from the security cameras](https://github.com/danecreekphotography/node-deepstackai-trigger/wiki/Integrating-with-BlueIris#creating-a-footage-folder-in-blueiris)
+2. [Create a folder to store snapshots from the SD security cameras for AI analysis](https://github.com/danecreekphotography/node-deepstackai-trigger/wiki/Integrating-with-BlueIris#create-a-folder-to-store-low-resolution-sd-snapshots)
+3. [Configure the BlueIris webserver to accept local incoming requests from the AI system to trigger HD camera recording](https://github.com/danecreekphotography/node-deepstackai-trigger/wiki/Integrating-with-BlueIris#configure-the-blueiris-web-server)
+4. [Configure SD cameras to record 24x7 and output probable motion snapshots when basic motion is detected](https://github.com/danecreekphotography/node-deepstackai-trigger/wiki/Integrating-with-BlueIris#configure-sd-cameras-to-record-24x7-and-produce-probable-motion-snapshots)
+5. [Configure HD cameras to record when motion is detected by the AI system](https://github.com/danecreekphotography/node-deepstackai-trigger/wiki/Integrating-with-BlueIris#configure-hd-cameras-to-record-high-resolution-footage-on-ai-motion-detection)
 
 The guide walks through these steps for configuring a single camera. Once you have a single camera working you'll
 repeat steps 4 and 5 for each additional camera you have in your system.
@@ -214,8 +214,8 @@ lock=0
 camera=Front Door - HD
 ```
 
-If you get authorization errors verify everything from [configure the BlueIris web server](Configure-the-BlueIris-web-server)
+If you get authorization errors verify everything from [configure the BlueIris web server](https://github.com/danecreekphotography/node-deepstackai-trigger/wiki/Integrating-with-BlueIris#configure-the-blueiris-web-server)
 was done correctly.
 
 Remember the trigger URL: it's the value you need for the `uri` property when configuring the AI system's
-[webRequest handler](Defining-triggers.md#Defining-webRequest-handlers).
+[webRequest handler](https://github.com/danecreekphotography/node-deepstackai-trigger/wiki/Defining-triggers#defining-webrequest-handlers).
