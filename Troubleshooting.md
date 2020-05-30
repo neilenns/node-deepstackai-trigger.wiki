@@ -1,0 +1,1 @@
+Have suggestions for a troubleshooting topic? Please [open a new issue](https://github.com/danecreekphotography/node-deepstackai-trigger/issues) with your suggestion. Thanks!
