@@ -5,10 +5,10 @@ events, and send Telegram messages when specified objects are detected in the im
 This project was heavily inspired by GentlePumpkin's post on [ipcamtalk.com](https://ipcamtalk.com/threads/tool-tutorial-free-ai-person-detection-for-blue-iris.37330/)
 that triggers BlueIris video survelliance using DeepStack as the motion sensing system.
 
-## Quick start
+## Quick start - basic web requests
 
 The following five steps are all that's required to start using AI to analyze images and
-then call a web URL, such as one that triggers a [BlueIris camera](Integrating-with-BlueIris.md) to record.
+then call a web URL, e.g. triggering a [BlueIris camera](https://github.com/danecreekphotography/node-deepstackai-trigger/wiki/Integrating-with-BlueIris) to record.
 
 1. Install [Docker](http://www.docker.com/)
 2. Copy the `docker-compose.yml` and `triggers.json` files from the [sampleConfiguration](https://github.com/danecreekphotography/node-deepstackai-trigger/tree/master/sampleConfiguration) directory locally.
@@ -26,7 +26,9 @@ Editing the .json files in [Visual Studio Code](https://code.visualstudio.com/) 
 that understands JSON Schemas is recommended: you'll get full auto-complete and documentation as
 you type.
 
-To enable [MQTT](#configuring-mqtt) and [telegram](#configuring-telegram):
+## Quick start - enabling MQTT and Telegram
+
+To enable [MQTT](https://github.com/danecreekphotography/node-deepstackai-trigger/wiki/Configuration#enabling--configuring-mqtt) and [telegram](https://github.com/danecreekphotography/node-deepstackai-trigger/wiki/Configuration#enabling--configuring-telegram):
 
 1. Copy `mqtt.json` and `telegram.json` from the [sampleConfiguration](https://github.com/danecreekphotography/node-deepstackai-trigger/tree/master/sampleConfiguration) directory locally.
 2. Edit `mqtt.json` to [specify the connection information](https://github.com/danecreekphotography/node-deepstackai-trigger/wiki/Configuration#enabling--configuring-mqtt) for your MQTT server (if using MQTT).
@@ -37,9 +39,14 @@ To enable [MQTT](#configuring-mqtt) and [telegram](#configuring-telegram):
 6. Run `docker-compse up` to start the system with the new configuration
 
 Having trouble? Check the logs output from Docker for any errors the system may throw.
-The [troubleshooting](Troubleshooting.md) page has tips for resolving common deployment
-problems.
+The [troubleshooting](https://github.com/danecreekphotography/node-deepstackai-trigger/wiki/Troubleshooting)
+page has tips for resolving common deployment problems.
 
-## Building this yourself
+## Learning more
 
-Interested in building this locally? Check out the [contributing guide](https://github.com/danecreekphotography/node-deepstackai-trigger/blob/master/CONTRIBUTING.md) for quick steps on how to clone and run in under five minutes.
+The [project wiki](https://github.com/danecreekphotography/node-deepstackai-trigger/wiki) has complete documentation on:
+
+- [Configuring the system](https://github.com/danecreekphotography/node-deepstackai-trigger/wiki/Configuration)
+- [Defining triggers](https://github.com/danecreekphotography/node-deepstackai-trigger/wiki/Defining-triggers)
+- [Integrating with BlueIris](https://github.com/danecreekphotography/node-deepstackai-trigger/wiki/Integrating-with-BlueIris)
+- [Troubleshooting](https://github.com/danecreekphotography/node-deepstackai-trigger/wiki/Troubleshooting)
