@@ -4,6 +4,8 @@ To get a video overview of the general approach watch [Build The BEST Security C
 
 These instructions are will walk you through the process step by step, detailing exactly what settings you need to change with screenshots highlighting the specific options that need configuration. Once you've set it up once you'll be happy you did it!
 
+Note that these steps assume you already have your web cameras configured to provide an RTSP HD main stream and SD substream. Explaining how to do that for every camera on the market is beyond the scope of this guide, however you can see the steps for doing it on a common IP camera interface in [The Hook Up's Video](https://youtu.be/fwoonl5JKgo?t=327)
+
 ## The overall process
 
 1. Create a folder to store recorded footage from the security cameras
@@ -63,7 +65,7 @@ If you prefer it is possible to require a username and password via the URL used
 
 ## Configure SD cameras to record 24x7 and produce probable motion snapshots
 
-These steps assume you are using a network IP camera such as those from Hikvision, although they will work with any camera that's capable of integrating with BlueIris.
+These steps assume you are using a network IP camera such as those from Hikvision, although they will work with any camera that's capable of integrating with BlueIris. There are a lot of steps but don't worry. They're all straightforward and once you've set up one SD camera you can use the _copy settings_ feature in BlueIris to duplicate the configuration for your remaining cameras.
 
 ### Part 1: Create the camera with initial settings
 
@@ -82,7 +84,7 @@ These steps are based on [The Hook Up's video](https://youtu.be/fwoonl5JKgo?t=49
 
 These steps are based on [The Hook Up's video](https://youtu.be/fwoonl5JKgo?t=520).
 
-1. Enter the IP address for the RTSP substream of your camera in the _Address_ box.
+1. Enter the IP address for camera in the _Address_ box.
 2. Enter the _User_ and _Password_ for the camera if required.
 3. Enter the path to the **substream** for the camera into _Main stream_ field. It may seem backwards but this must be the **low resolution substream** for the camera and it must go into the **Main stream** field. The intention is to configure a permanent low-resolution stream that can record 24x7 and produce candidate images for the AI system.
 
@@ -138,4 +140,62 @@ At this point your first SD camera should be configured correctly. Verify that:
 2. Images are output to the _aiinput_ folder if you walk in front of the camera
 
 If it works congratulations! Take a break before proceeding to set up the HD feed. If it didn't work go back and double-check all the settings, paying close attention
+to the URL entered for the camera feed.
+
+## Configure HD cameras to record high resolution footage on AI motion detection
+
+These steps assume you are using a network IP camera such as those from Hikvision, although they will work with any camera that's capable of integrating with BlueIris.
+
+### Part 1: Create the camera with initial settings
+
+These steps are based on [The Hook Up's video](https://youtu.be/fwoonl5JKgo?t=630)
+
+1. Go to _Add new camera_.
+2. Provide a descriptive name, e.g. _Front Door HD_.
+3. Provide a short name, e.g. _FrontDoorHD_.
+4. Select _Network IP_ as the type.
+5. Do **not** check _Enable motion detector_. It should stay off as the AI system will handle detecting and triggering motion for the HD camera.
+6. Check _Direct to disk recording (no re-encoding)_.
+
+![HD camera initial settings](./images/frontdoorhd_new_camera.png)
+
+### Part 2: Set the network IP camera configuration options
+
+These steps are based on [The Hook Up's video](https://youtu.be/fwoonl5JKgo?t=645) with an important additions to improve CPU usage.
+
+1. Enter the IP address for the camera in the _Address_ box.
+2. Enter the _User_ and _Password_ for the camera if required.
+3. Enter the path to the **main** for the camera into _Main stream_ field.
+4. Enter the path to the **substream** for the camera into the _Sub stream_ field. If your version of BlueIris doesn't have this field then upgrade to a newer version. It's well worth it for the CPU usage improvements!
+
+The _Find/inspect..._ button is useful during this part of the setup to test connectivity to the camera. If you paste the entire URL to the camera feed into the box in step 1 and then click _Find/inspect..._ after step 2 BlueIris will attempt to connect to the camera and will auto-populate the _Make_, _Model_, and _Main stream_ fields for you.
+
+![HD camera IP network settings](./images/hd_ip_network_camera_configuration.png)
+
+## Part 3:Set up the trigger options
+
+These steps are based on [The Hook Up's video](https://youtu.be/fwoonl5JKgo?t=653).
+
+1. Check the _Capture an alert list image_ box.
+
+Easy!
+
+![HD camera trigger settings](./images/hd_camera_trigger_configuration.png)
+
+## Part 4: Set up the recording options
+
+These steps are based on [The Hook Up's video](https://youtu.be/fwoonl5JKgo?t=660).
+
+1. Select _When triggered_ in the _Video_ dropdown. The trigger will come from the AI system.
+2. Check the _Pre-trigger video buffer_ and set the duration to at least _5_ seconds.
+
+![HD camera record settings](./images/hd_camera_record_configuration.png)
+
+## Part 5: Verify the stream works
+
+At this point the HD camera should be set up correctly. Verify you see a low-resolution
+feed when the camera is in the grid view of BlueIris but that it switches to the
+high-resolution feed when you open the camera's feed full-screen.
+
+If it didn't work go back and double-check all the settings, paying close attention
 to the URL entered for the camera feed.
