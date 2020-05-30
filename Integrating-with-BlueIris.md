@@ -76,7 +76,7 @@ These steps are based on [The Hook Up's video](https://youtu.be/fwoonl5JKgo?t=49
 5. Check _Enable motion detector_. This motion detection is used to create snapshot images of suspected motion. The AI system will analyze images captured by this to determine if meaningful objects actually caused the motion detection.
 6. Check _Direct to disk recording (no re-encoding)_.
 
-![New camera initial settings](./images/frontdoorsd_new_camera.jpg)
+![SD camera initial settings](./images/frontdoorsd_new_camera.jpg)
 
 ### Part 2: Set the network IP camera configuration options
 
@@ -88,9 +88,9 @@ These steps are based on [The Hook Up's video](https://youtu.be/fwoonl5JKgo?t=52
 
 The _Find/inspect..._ button is useful during this part of the setup to test connectivity to the camera. If you paste the entire URL to the camera feed into the box in step 1 and then click _Find/inspect..._ after step 2 BlueIris will attempt to connect to the camera and will auto-populate the _Make_, _Model_, and _Main stream_ fields for you.
 
-![IP network camera settings](./images/ip_network_camera_configuration.jpg)
+![SD camera IP network settings](./images/ip_network_camera_configuration.jpg)
 
-### Part 3: Configure basic motion detection to generate candidate images
+### Part 3: Configure basic motion detection to trigger candidate image generation
 
 These steps are based on [The Hook Up's video](https://youtu.be/fwoonl5JKgo?t=550). The motion detected by these settings will not directly trigger HD stream recording: it only provides the candidate image for the AI system to detect objects that should actually trigger HD recording.
 
@@ -103,6 +103,39 @@ These steps are based on [The Hook Up's video](https://youtu.be/fwoonl5JKgo?t=55
 7. Uncheck _Capture an alert list image_.
 8. Set the _Break time_ to _4_ seconds.
 
-![Camera trigger motion settings](./images/camera_trigger_motion_configuration.jpg)
+![SD camera trigger motion settings](./images/camera_trigger_motion_configuration.jpg)
 
-![Camera trigger settings](./images/camera_trigger_configuration.png)
+![SD camera trigger settings](./images/camera_trigger_configuration.png)
+
+## Part 4: Configure the camera to record 24x7 and output candidate images
+
+These steps are based on [The Hook Up's video](https://youtu.be/fwoonl5JKgo?t=572).
+
+1. Open the _Record_ tab for the camera.
+2. Change the Video dropdown to _Continuous_.
+3. Check the _JPEG snapshot each (mm:ss)_ option.
+4. Change the time period to _5_ seconds.
+5. Change the JPEG snapshot folder to _aiinput_.
+6. Check the _Only when triggered_ option.
+7. Uncheck the _Include JPEGs on All Clips & timeline_ option.
+
+![SD camera record settings](./images/camera_record_configuration.png)
+
+## Part 5: Disable alerts on the camera
+
+These steps are based on [The Hook Up's video](https://youtu.be/fwoonl5JKgo?t=606).
+
+1. Open the _Alerts_ tab for the camera.
+2. Change the _Fire when_ dropdown to _Never_.
+
+![SD camera alerts settings](./images/camera_alerts_configuration.png)
+
+## Part 6: Verify recording, image generation, and then take a break!
+
+At this point your first SD camera should be configured correctly. Verify that:
+
+1. BlueIris shows the live video feed
+2. Images are output to the _aiinput_ folder if you walk in front of the camera
+
+If it works congratulations! Take a break before proceeding to set up the HD feed. If it didn't work go back and double-check all the settings, paying close attention
+to the URL entered for the camera feed.
