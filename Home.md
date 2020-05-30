@@ -1,23 +1,20 @@
-A Docker container that runs [DeepStack AI](https://deepstack.cc/) to process images from a watch
-folder and then fire web request calls, MQTT events, and Telegram messages if the image matches a
-defined list of triggers.
+This system uses Docker containers to run [DeepStack AI](https://deepstack.cc/) and process images
+from a watch folder, then fires a set of registered triggers to make web request calls, send MQTT
+events, and send Telegram messages when specified objects are detected in the images.
 
 This project was heavily inspired by GentlePumpkin's post on [ipcamtalk.com](https://ipcamtalk.com/threads/tool-tutorial-free-ai-person-detection-for-blue-iris.37330/)
 that triggers BlueIris video survelliance using DeepStack as the motion sensing system.
-While the C# application is nifty it was difficult to install as a service and only ran on Windows.
-This project is an attempt to take the idea behind the C# app, make it a bit more general purpose,
-and provide quick deployment via Docker.
 
-## General installation guidelines
+## Quick start
 
-- Copy the `docker-compose.yml`, `mqtt.json` and `triggers.json` files from the
-  `sampleConfiguration` directory locally.
-- Edit the `docker-compose.yml` file to modify the mount point for source images, set the timezone
-  and optionally enable [MQTT](#configuring-mqtt) and [telegram](#configuring-telegram).
-- Edit `triggers.json` to [define the triggers](#defining-triggers) you want to use.
-- Edit `mqtt.json` to [specify the connection information](#configuring-mqtt) for your MQTT server (if using MQTT).
-- Edit `telegram.json` to [specify the connection information](#configuring-telegram) for your Telegram bot
-  server (if using Telegram).
+The following five steps are all that's required to start using AI to analyze images and
+then call a web URL, such as one that triggers a [BlueIris camera](Integrating-with-BlueIris.md) to record.
+
+1. Install [Docker](http://www.docker.com/)
+2. Copy the `docker-compose.yml` and `triggers.json` files from the `[sampleConfiguration](https://github.com/danecreekphotography/node-deepstackai-trigger/tree/master/sampleConfiguration)` directory locally.
+3. Edit the `docker-compose.yml` file to modify the mount point for source images and set the timezone
+4. Edit `triggers.json` to [define the triggers](Defining-triggers.md) you want to use.
+5. Run `docker-compose up` to start the system running
 
 Setting the timezone via the `TZ` environment variable in `docker-compose.yml` is important for
 every thing to work smoothly. By default Docker containers are in UTC and that messes up
@@ -29,15 +26,19 @@ Editing the .json files in [Visual Studio Code](https://code.visualstudio.com/) 
 that understands JSON Schemas is recommended: you'll get full auto-complete and documentation as
 you type.
 
-After modifying the configuration files run `docker-compose up -d` and everything should
-spin up and work. Use your Docker client to review log messages from the `trigger`
-container: there's ample logging to help track down any configuration errors that
-may exist.
+To enable [MQTT](#configuring-mqtt) and [telegram](#configuring-telegram):
 
-## Configuration and defining triggers
+1. Copy `mqtt.json` and `telegram.json` from the `[sampleConfiguration](https://github.com/danecreekphotography/node-deepstackai-trigger/tree/master/sampleConfiguration)` directory locally.
+2. Edit `mqtt.json` to [specify the connection information](https://github.com/danecreekphotography/node-deepstackai-trigger/wiki/Configuration#enabling--configuring-mqtt) for your MQTT server (if using MQTT).
+3. Edit `telegram.json` to [specify the connection information](https://github.com/danecreekphotography/node-deepstackai-trigger/wiki/Configuration#enabling--configuring-telegram) for your Telegram bot
+   server (if using Telegram).
+4. Edit `triggers.json` to add [mqtt](https://github.com/danecreekphotography/node-deepstackai-trigger/wiki/Defining-triggers#defining-mqtt-handlers) and [Telegram](https://github.com/danecreekphotography/node-deepstackai-trigger/wiki/Defining-triggers#defining-telegram-handlers) handlers.
+5. Stop the existing running containers
+6. Run `docker-compse up` to start the system with the new configuration
 
-See the [configuration](Configuration) page for information on how to configure the system, including how to enable MQTT and Telegram messages. See the [defining triggers](Defining-triggers) page for details on how to set up triggers to
-detect motion and then fire notifications.
+Having trouble? Check the logs output from Docker for any errors the system may throw.
+The [troubleshooting](Troubleshooting.md) page has tips for resolving common deployment
+problems.
 
 ## Building this yourself
 
