@@ -11,7 +11,7 @@ The following five steps are all that's required to start using AI to analyze im
 then call a web URL, such as one that triggers a [BlueIris camera](Integrating-with-BlueIris.md) to record.
 
 1. Install [Docker](http://www.docker.com/)
-2. Copy the `docker-compose.yml` and `triggers.json` files from the `[sampleConfiguration](https://github.com/danecreekphotography/node-deepstackai-trigger/tree/master/sampleConfiguration)` directory locally.
+2. Copy the `docker-compose.yml` and `triggers.json` files from the [sampleConfiguration](https://github.com/danecreekphotography/node-deepstackai-trigger/tree/master/sampleConfiguration) directory locally.
 3. Edit the `docker-compose.yml` file to modify the mount point for source images and set the timezone
 4. Edit `triggers.json` to [define the triggers](Defining-triggers.md) you want to use.
 5. Run `docker-compose up` to start the system running
@@ -28,7 +28,7 @@ you type.
 
 To enable [MQTT](#configuring-mqtt) and [telegram](#configuring-telegram):
 
-1. Copy `mqtt.json` and `telegram.json` from the `[sampleConfiguration](https://github.com/danecreekphotography/node-deepstackai-trigger/tree/master/sampleConfiguration)` directory locally.
+1. Copy `mqtt.json` and `telegram.json` from the [sampleConfiguration](https://github.com/danecreekphotography/node-deepstackai-trigger/tree/master/sampleConfiguration) directory locally.
 2. Edit `mqtt.json` to [specify the connection information](https://github.com/danecreekphotography/node-deepstackai-trigger/wiki/Configuration#enabling--configuring-mqtt) for your MQTT server (if using MQTT).
 3. Edit `telegram.json` to [specify the connection information](https://github.com/danecreekphotography/node-deepstackai-trigger/wiki/Configuration#enabling--configuring-telegram) for your Telegram bot
    server (if using Telegram).
