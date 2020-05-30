@@ -2,7 +2,9 @@
 
 To get a video overview of the general approach watch [Build The BEST Security Camera NVR: Free Locally Processed AI Computer Vision with Blue Iris](https://www.youtube.com/watch?v=fwoonl5JKgo&t) by The Hook Up. It inspired this project and these instructions borrow heavily from the configuration options shown in the video. Timestamped links to the relevant portion of the video are included at each applicable step in this guide.
 
-These instructions are will walk you through the process step by step, detailing exactly what settings you need to change with screenshots highlighting the specific options that need configuration. Once you've set it up once you'll be happy you did it!
+These instructions are will walk you step by step through setting up a single camera so it can
+be triggered to record with a [webRequest handler](Defining-triggers.md#Defining-webRequest-handlers).
+Once you've set it up once you'll be happy you did it!
 
 Note that these steps assume you already have your web cameras configured to provide an RTSP HD main stream and SD substream. Explaining how to do that for every camera on the market is beyond the scope of this guide, however you can see the steps for doing it on a common IP camera interface in [The Hook Up's Video](https://youtu.be/fwoonl5JKgo?t=327)
 
@@ -10,13 +12,12 @@ Note that these steps assume you already have your web cameras configured to pro
 
 1. Create a folder to store recorded footage from the security cameras
 2. Create a folder to store low-resolution (SD) snapshots from the security cameras for AI analysis
-3. Configure the BlueIris webserver to accept local incoming requests from the AI system to trigger HD camera recording]
-4. Configure SD cameras in BlueIris to record 24x7 and output probable motion snapshots when basic motion is detected]
-5. Configure HD cameras in BlueIris to record when motion is detected by the AI system]
-6. Configure this app to read those snapshots, analyze them, and then call the BlueIris cameras set up in step 3 when actual motion is detected]
+3. Configure the BlueIris webserver to accept local incoming requests from the AI system to trigger HD camera recording
+4. Configure SD cameras to record 24x7 and output probable motion snapshots when basic motion is detected
+5. Configure HD cameras to record when motion is detected by the AI system
 
-The guide walks through these steps for configuring a single camera. Once you have a single camera working you'll repeat step 4 through 6 for each
-additional camera you have in your system.
+The guide walks through these steps for configuring a single camera. Once you have a single camera working you'll
+repeat steps 4 and 5 for each additional camera you have in your system.
 
 ## Creating a footage folder in BlueIris
 
@@ -146,7 +147,7 @@ to the URL entered for the camera feed.
 
 These steps assume you are using a network IP camera such as those from Hikvision, although they will work with any camera that's capable of integrating with BlueIris.
 
-### Part 1: Create the camera with initial settings
+### Part 1: Create the HD camera with initial settings
 
 These steps are based on [The Hook Up's video](https://youtu.be/fwoonl5JKgo?t=630)
 
@@ -159,7 +160,7 @@ These steps are based on [The Hook Up's video](https://youtu.be/fwoonl5JKgo?t=63
 
 ![HD camera initial settings](./images/frontdoorhd_new_camera.png)
 
-### Part 2: Set the network IP camera configuration options
+### Part 2: Set the HD network IP camera configuration options
 
 These steps are based on [The Hook Up's video](https://youtu.be/fwoonl5JKgo?t=645) with an important additions to improve CPU usage.
 
@@ -172,7 +173,7 @@ The _Find/inspect..._ button is useful during this part of the setup to test con
 
 ![HD camera IP network settings](./images/hd_ip_network_camera_configuration.png)
 
-## Part 3:Set up the trigger options
+## Part 3:Set up the HD camera trigger options
 
 These steps are based on [The Hook Up's video](https://youtu.be/fwoonl5JKgo?t=653).
 
@@ -182,7 +183,7 @@ Easy!
 
 ![HD camera trigger settings](./images/hd_camera_trigger_configuration.png)
 
-## Part 4: Set up the recording options
+## Part 4: Set up the HD camera recording options
 
 These steps are based on [The Hook Up's video](https://youtu.be/fwoonl5JKgo?t=660).
 
@@ -191,7 +192,7 @@ These steps are based on [The Hook Up's video](https://youtu.be/fwoonl5JKgo?t=66
 
 ![HD camera record settings](./images/hd_camera_record_configuration.png)
 
-## Part 5: Verify the stream works
+## Part 5: Verify the HD camera works
 
 At this point the HD camera should be set up correctly. Verify you see a low-resolution
 feed when the camera is in the grid view of BlueIris but that it switches to the
@@ -199,3 +200,22 @@ high-resolution feed when you open the camera's feed full-screen.
 
 If it didn't work go back and double-check all the settings, paying close attention
 to the URL entered for the camera feed.
+
+Then verify you can trigger the camera via a web request. Open a web browser and
+navigate to the camera's trigger URL, which looks like
+`http://192.168.1.170:81/admin?trigger&camera=FrontDoorHD`. Replace the _ip address_, _port_, and
+_HD camera name_ with your configuration's values. If the configuration is correct
+you will receive a response similar to this:
+
+```text
+signal=green
+profile=1
+lock=0
+camera=Front Door - HD
+```
+
+If you get authorization errors verify everything from [configure the BlueIris web server](Configure-the-BlueIris-web-server)
+was done correctly.
+
+Remember the trigger URL: it's the value you need for the `uri` property when configuring the AI system's
+[webRequest handler](Defining-triggers.md#Defining-webRequest-handlers).
