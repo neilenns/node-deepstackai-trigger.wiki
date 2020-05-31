@@ -1,5 +1,3 @@
-## Deploying to Synology and Unraid
-
 The Docker image used to process results from DeepStack.ai can be installed on systems
 like Synology or Unraid that support loading images from Docker Hub. The configuration
 is a more manual process than simply using `docker-compose.yml` but it does work.
