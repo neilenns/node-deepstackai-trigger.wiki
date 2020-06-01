@@ -1,6 +1,7 @@
 The Docker image used to process results from DeepStack.ai can be installed on systems
 like Synology or Unraid that support loading images from Docker Hub. The configuration
-is a more manual process than simply using `docker-compose.yml` but it does work.
+is a more manual process than simply using `docker-compose.yml` but it does work. It also assumes you already have
+Deepstack AI running (perhaps as another Docker container on the Synology or Unraid server).
 
 1. Download the `node-deepstackai-trigger:latest` image
 2. Configure a container using the image with the correct environment variables and volume mounts
