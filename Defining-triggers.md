@@ -60,9 +60,10 @@ use a host on your internal network.
 An mqtt handler sends an MQTT event any time the trigger is fired. The event includes an array of all the predictions
 that matched the trigger configuration, making it easy to do advanced automation based on the specific detected objects.
 
-| Property | Description                                          | Example                        |
-| -------- | ---------------------------------------------------- | ------------------------------ |
-| topic    | Required. The topics to post when the trigger fires. | `"aimotion/trigger/FrontDoor"` |
+| Property | Description                                                                                                                       | Example                        |
+| -------- | --------------------------------------------------------------------------------------------------------------------------------- | ------------------------------ |
+| offDelay | Optional. The number of seconds to wait before sending a `state: off` event. Default 30. Set to 0 to disable sending the message. | `300`                          |
+| topic    | Required. The topics to post when the trigger fires.                                                                              | `"aimotion/trigger/FrontDoor"` |
 
 Here is an example of the data sent in the message:
 
