@@ -51,4 +51,5 @@ The [project wiki](https://github.com/danecreekphotography/node-deepstackai-trig
 - [Configuring the system](https://github.com/danecreekphotography/node-deepstackai-trigger/wiki/Configuration)
 - [Defining triggers](https://github.com/danecreekphotography/node-deepstackai-trigger/wiki/Defining-triggers)
 - [Integrating with BlueIris](https://github.com/danecreekphotography/node-deepstackai-trigger/wiki/Integrating-with-BlueIris)
+- [Integrating with HomeAssistant](https://github.com/danecreekphotography/node-deepstackai-trigger/wiki/Integrating-with-HomeAssistant)
 - [Troubleshooting](https://github.com/danecreekphotography/node-deepstackai-trigger/wiki/Troubleshooting)
