@@ -6,8 +6,7 @@ In the case of using this to make BlueIris start recording the web request URL i
 MQTT is useful if you want to do fancier automation based on the detected objects. Telegram
 is nice if you want a quick photo notification of the event.
 
-A sample file to start from is included in the _sampleConfiguration/triggers.json_ folder. As mentioned
-above you'll have a happier time editing the trigger configuration if you use a text editor that supports
+A sample file to start from is included in the _sampleConfiguration/triggers.json_ folder. You'll have a happier time editing the trigger configuration if you use a text editor that supports
 real-time schema validation (such as Visual Studio Code).
 
 | Property     | Description                                                                                                                                                                                                                                                                                                                            | Example                                                                |
