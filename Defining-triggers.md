@@ -6,14 +6,13 @@ In the case of using this to make BlueIris start recording the web request URL i
 MQTT is useful if you want to do fancier automation based on the detected objects. Telegram
 is nice if you want a quick photo notification of the event.
 
-A sample file to start from is included in the _sampleConfiguration/triggers.json_ folder. As mentioned
-above you'll have a happier time editing the trigger configuration if you use a text editor that supports
-real-time schema validation (such as Visual Studio Code).
+A sample file to start from is included in the _sampleConfiguration/triggers.json_ folder. You'll have a happier time editing the trigger configuration if you use a text editor that supports
+real-time schema validation (such as [Visual Studio Code](http://code.visualstudio.com)).
 
 | Property     | Description                                                                                                                                                                                                                                                                                                                            | Example                                                                |
 | ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
 | name         | Required. A name for the trigger. This is shown in the logs.                                                                                                                                                                                                                                                                           | `"Front door"`                                                         |
-| watchPattern | Required. A wildcard pattern that determins which images are processed by this trigger. For Blue Iris use this will be something like "/images/FrontDoorSD\*.jpg". By default the image folder is mounted to _/images_ so unless you mounted the image folder elsewhere for some reason all watchPatterns should start with _/images_. | `"/images/FrontDoorSD\*.jpg"`                                          |
+| watchPattern | Required. A wildcard pattern that determins which images are processed by this trigger. For Blue Iris use this will be something like "/images/FrontDoorSD\*.jpg". By default the image folder is mounted to _/images_ so unless you mounted the image folder elsewhere for some reason all watchPatterns should start with _/images_. | `"/images/FrontDoorSD*.jpg"`                                          |
 | watchObjects | Required. An array of object types that the trigger watches for. The list of supported objects is available in the [DeepStack AI documentation](https://nodejs.deepstack.cc/object-detection) however the most useful are: "person", "car", "truck", "dog", "bear"                                                                     | `["car", "truck", "person"]`                                           |
 | masks        | Optional. An array of [masks](#defining-masks) that block the trigger from firing if a prediction overlaps any of the masked areas.                                                                                                                                                                                                    | `[{"xMinimum": 20, "yMinimum": 30, "xMaximum": 100, "yMaximum": 200}]` |
 | handlers     | Required. A list of handlers that get called when the trigger fires. Currently [webRequest](#defining-webrequest-handlers), [mqtt](#defining-mqtt-handlers), and [Telegram](#defining-telegram-handlers) handlers are supported.                                                                                                       |
@@ -60,9 +59,10 @@ use a host on your internal network.
 An mqtt handler sends an MQTT event any time the trigger is fired. The event includes an array of all the predictions
 that matched the trigger configuration, making it easy to do advanced automation based on the specific detected objects.
 
-| Property | Description                                          | Example                        |
-| -------- | ---------------------------------------------------- | ------------------------------ |
-| topic    | Required. The topics to post when the trigger fires. | `"aimotion/trigger/FrontDoor"` |
+| Property | Description                                                                                                                       | Example                        |
+| -------- | --------------------------------------------------------------------------------------------------------------------------------- | ------------------------------ |
+| offDelay | Optional. The number of seconds to wait before sending a `state: off` event. Default 30. Set to 0 to disable sending the message. | `300`                          |
+| topic    | Required. The topics to post when the trigger fires.                                                                              | `"aimotion/trigger/FrontDoor"` |
 
 Here is an example of the data sent in the message:
 
