@@ -7,7 +7,7 @@ MQTT is useful if you want to do fancier automation based on the detected object
 is nice if you want a quick photo notification of the event.
 
 A sample file to start from is included in the _sampleConfiguration/triggers.json_ folder. You'll have a happier time editing the trigger configuration if you use a text editor that supports
-real-time schema validation (such as [Visual Studio Code](http://code.visualstudio.com).
+real-time schema validation (such as [Visual Studio Code](http://code.visualstudio.com)).
 
 | Property     | Description                                                                                                                                                                                                                                                                                                                            | Example                                                                |
 | ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
