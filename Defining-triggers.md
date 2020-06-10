@@ -94,8 +94,8 @@ Here is an example of the default payload sent in a message if no payload config
 
 ### Defining Telegram handlers
 
-A Telegram handler sends message with the photo that triggered the event. See [Configuring Telegram](#configuring-telegram)
-below for details on how to obtain chatIds.
+A Telegram handler sends message with the photo that triggered the event. See [Configuring Telegram](https://github.com/danecreekphotography/node-deepstackai-trigger/wiki/Configuration#enabling--configuring-telegram)
+for details on how to obtain chatIds.
 
 | Property     | Description                                                                                                                                                                                                                                                                                                | Example                              |
 | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------ |
