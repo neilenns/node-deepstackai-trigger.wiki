@@ -50,9 +50,9 @@ A webRequest handler calls a web URI any time the trigger is fired. In the BlueI
 likely have to specify the host as an IP address rather than as a hostname if you want to
 use a host on your internal network.
 
-| Property    | Description                                                                                  | Example                                                                                |
-| ----------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| triggerUris | Required. An array of URIs to call when the trigger fires. Mustache templates are supported. | `"http://192.168.1.100:81/admin?trigger&camera=FrontDoorHD&user=username&pw=password"` |
+| Property    | Description                                                                                                    | Example                                                                                |
+| ----------- | -------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| triggerUris | Required. An array of URIs to call when the trigger fires. Supports [mustache templates](#Mustache-templates). | `"http://192.168.1.100:81/admin?trigger&camera=FrontDoorHD&user=username&pw=password"` |
 
 ### Defining mqtt handlers
 
@@ -71,7 +71,7 @@ The message configuration object supports the following properties:
 | -------- | --------------------------------------------------------------------------------------------------------------------------------- | ------------------------------ |
 | topic    | Required. The topic to post when the trigger fires.                                                                               | `"aimotion/trigger/FrontDoor"` |
 | offDelay | Optional. The number of seconds to wait before sending a `state: off` event. Default 30. Set to 0 to disable sending the message. | `300`                          |
-| payload  | Optional. The payload to send in the message. Mustache templates are supported.                                                   | `"{{formattedPredictions}}"`   |
+| payload  | Optional. The payload to send in the message. Supports [mustache templates](#Mustache-templates).                                 | `"{{formattedPredictions}}"`   |
 
 Here is an example of the default payload sent in a message if no payload configuration is specified:
 
@@ -97,14 +97,15 @@ Here is an example of the default payload sent in a message if no payload config
 A Telegram handler sends message with the photo that triggered the event. See [Configuring Telegram](#configuring-telegram)
 below for details on how to obtain chatIds.
 
-| Property     | Description                                                                                                                                                                                                                                                                                                | Example            |
-| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------ |
-| chatIds      | Required. An array of chatIds to message when the trigger fires.                                                                                                                                                                                                                                           | `[123123, 227352]` |
-| cooldownTime | Optional. Default 0. Specifies the length of time in seconds that have to pass between detected images for the chat messages to get sent again. This is independent from the cooldownTime specified for the overall trigger, and allows the trigger to fire more often overall than the Telegram messages. | `60`               |
+| Property     | Description                                                                                                                                                                                                                                                                                                | Example                              |
+| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------ |
+| caption      | Optional. A caption to send in the message along with the photo that fired the trigger. Supports [mustache templates](#Mustache-templates).                                                                                                                                                                | `{{name}}: {{formattedPredictions}}` |
+| chatIds      | Required. An array of chatIds to message when the trigger fires.                                                                                                                                                                                                                                           | `[123123, 227352]`                   |
+| cooldownTime | Optional. Default 0. Specifies the length of time in seconds that have to pass between detected images for the chat messages to get sent again. This is independent from the cooldownTime specified for the overall trigger, and allows the trigger to fire more often overall than the Telegram messages. | `60`                                 |
 
 ## Mustache templates
 
-The `triggerUris` and `payload` properties support mustache templates to insert data from the trigger. The following
+The `triggerUris`, `payload`, and `caption` properties support mustache templates to insert data from the trigger. The following
 variables are supported:
 
 | Variable name        | Description                                                                                                  | Example                                    |
