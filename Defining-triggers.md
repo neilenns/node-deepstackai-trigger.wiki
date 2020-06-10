@@ -12,7 +12,7 @@ real-time schema validation (such as [Visual Studio Code](http://code.visualstud
 | Property     | Description                                                                                                                                                                                                                                                                                                                            | Example                                                                |
 | ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
 | name         | Required. A name for the trigger. This is shown in the logs.                                                                                                                                                                                                                                                                           | `"Front door"`                                                         |
-| watchPattern | Required. A wildcard pattern that determins which images are processed by this trigger. For Blue Iris use this will be something like "/images/FrontDoorSD\*.jpg". By default the image folder is mounted to _/images_ so unless you mounted the image folder elsewhere for some reason all watchPatterns should start with _/images_. | `"/images/FrontDoorSD*.jpg"`                                          |
+| watchPattern | Required. A wildcard pattern that determins which images are processed by this trigger. For Blue Iris use this will be something like "/images/FrontDoorSD\*.jpg". By default the image folder is mounted to _/images_ so unless you mounted the image folder elsewhere for some reason all watchPatterns should start with _/images_. | `"/images/FrontDoorSD*.jpg"`                                           |
 | watchObjects | Required. An array of object types that the trigger watches for. The list of supported objects is available in the [DeepStack AI documentation](https://nodejs.deepstack.cc/object-detection) however the most useful are: "person", "car", "truck", "dog", "bear"                                                                     | `["car", "truck", "person"]`                                           |
 | masks        | Optional. An array of [masks](#defining-masks) that block the trigger from firing if a prediction overlaps any of the masked areas.                                                                                                                                                                                                    | `[{"xMinimum": 20, "yMinimum": 30, "xMaximum": 100, "yMaximum": 200}]` |
 | handlers     | Required. A list of handlers that get called when the trigger fires. Currently [webRequest](#defining-webrequest-handlers), [mqtt](#defining-mqtt-handlers), and [Telegram](#defining-telegram-handlers) handlers are supported.                                                                                                       |
@@ -50,33 +50,44 @@ A webRequest handler calls a web URI any time the trigger is fired. In the BlueI
 likely have to specify the host as an IP address rather than as a hostname if you want to
 use a host on your internal network.
 
-| Property    | Description                                                | Example                                                                                |
-| ----------- | ---------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| triggerUris | Required. An array of URIs to call when the trigger fires. | `"http://192.168.1.100:81/admin?trigger&camera=FrontDoorHD&user=username&pw=password"` |
+| Property    | Description                                                                                  | Example                                                                                |
+| ----------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| triggerUris | Required. An array of URIs to call when the trigger fires. Mustache templates are supported. | `"http://192.168.1.100:81/admin?trigger&camera=FrontDoorHD&user=username&pw=password"` |
 
 ### Defining mqtt handlers
 
-An mqtt handler sends an MQTT event any time the trigger is fired. The event includes an array of all the predictions
-that matched the trigger configuration, making it easy to do advanced automation based on the specific detected objects.
+An mqtt handler sends an MQTT event any time the trigger is fired. This handler can be configured in two ways: as a single topic to
+fire, or an array of topics to send. A single topic should be sufficient for most use cases, with the array option available for
+more advanced configurations such as specifying an `offDelay` or custom `payload`.
+
+| Property | Description                                                                                        | Example                                                    |
+| -------- | -------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| topic    | The topics to post when the trigger fires. Either this or the messages property must be specified. | `"aimotion/trigger/FrontDoor"`                             |
+| messages | An array of message configuration objects. Either this or the topic property must be specified.    | `[{"topic": "aimotion/trigger/FrontDoor", "offDelay": 0}]` |
+
+The message configuration object supports the following properties:
 
 | Property | Description                                                                                                                       | Example                        |
 | -------- | --------------------------------------------------------------------------------------------------------------------------------- | ------------------------------ |
+| topic    | Required. The topic to post when the trigger fires.                                                                               | `"aimotion/trigger/FrontDoor"` |
 | offDelay | Optional. The number of seconds to wait before sending a `state: off` event. Default 30. Set to 0 to disable sending the message. | `300`                          |
-| topic    | Required. The topics to post when the trigger fires.                                                                              | `"aimotion/trigger/FrontDoor"` |
+| payload  | Optional. The payload to send in the message. Mustache templates are supported.                                                   | `"{{formattedPredictions}}"`   |
 
-Here is an example of the data sent in the message:
+Here is an example of the default payload sent in a message if no payload configuration is specified:
 
 ```javascript
 {
   "fileName":"/images/Dog_20200523-075000.jpg",
   "basename":"Dog_20200523-075000.jpg",
   "predictions":[
-    {"confidence":0.9681682,
-    "label":"dog",
-    "y_min":31,
-    "x_min":125,
-    "y_max":784,
-    "x_max":1209}
+    {
+      "confidence":0.9681682,
+      "label":"dog",
+      "y_min":31,
+      "x_min":125,
+      "y_max":784,
+      "x_max":1209
+    }
   ]
 }
 ```
@@ -90,3 +101,17 @@ below for details on how to obtain chatIds.
 | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------ |
 | chatIds      | Required. An array of chatIds to message when the trigger fires.                                                                                                                                                                                                                                           | `[123123, 227352]` |
 | cooldownTime | Optional. Default 0. Specifies the length of time in seconds that have to pass between detected images for the chat messages to get sent again. This is independent from the cooldownTime specified for the overall trigger, and allows the trigger to fire more often overall than the Telegram messages. | `60`               |
+
+## Mustache templates
+
+The `triggerUris` and `payload` properties support mustache templates to insert data from the trigger. The following
+variables are supported:
+
+| Variable name        | Description                                                                                                  | Example                                    |
+| -------------------- | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------ |
+| baseFileName         | The base filename of the image that fired the trigger.                                                       | `FrontDoorSD_20200523-074700.jpg`          |
+| fileName             | The full filename of the image that fired the trigger.                                                       | `/aiinput/FrontDoorSD_20200523-074700.jpg` |
+| formattedPredictions | A formatted version of the predictions that cuased the trigger to fire, suitable for presentation to a user. | `dog (96%), person (88%)`                  |
+| name                 | The name of the trigger that fired.                                                                          | `Front door`                               |
+| predictions          | An JSON-stringified array of prediction objects that caused the trigger to fire.                             |                                            |
+| state                | The state of the trigger. This will always be the value `on`.                                                | `on`                                       |
