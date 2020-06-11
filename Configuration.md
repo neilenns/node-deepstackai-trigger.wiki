@@ -11,8 +11,20 @@ MQTT is configured using the _mqtt.conf_ file. The following properties are supp
 | username           | Optional. The username to log into the server with.                                                                                                                                                       | `"mqttuser"`                  |
 | password           | Optional. The password to log into the server with.                                                                                                                                                       | `"mqttpass"`                  |
 | rejectUnauthorized | Optional. Default true. Controls whether connections to mqtts:// servers should allow self-signed certificates. Set to false if your MQTT certificates are self-signed and are getting connection errors. | `false`                       |
+| `statusTopic` | Optional. The topic to send status messages to. Defaults to `node-deepstack-ai/status`. |
 
 The only authentication method currently supported is basic.
+
+When MQTT is enabled two status messages are automatically sent: a LWT message of `"status": "offline"` and a message after every file processed that contains the following JSON payload:
+
+```javascript
+{
+   "triggeredCount": 5
+   "analyzedFilesCount": 60
+}
+```
+
+`triggeredCount` is the total number of times a trigger met all the defined requirements and fired its registered handlers. `analyzedFilesCount` is the total number of times a trigger evaluated an image. Note: if multiple triggers are registered for the same `watchPattern` then each trigger will increment the analyzed file count.
 
 ## Enabling & configuring Telegram
 
