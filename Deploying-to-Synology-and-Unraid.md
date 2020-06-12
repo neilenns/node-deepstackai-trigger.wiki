@@ -31,3 +31,4 @@ The following volumes must be mounted:
 | --------------------- | --------------------------------------------------------------------------- | ------------------------- |
 | `/aiinput`            | The folder that contains the images to analyze.                             | `docker/aiinput:/aiinput` |
 | `/config`             | The folder that contains `triggers.json`, `mqtt.json`, and `telegram.json`. | `docker/aiconfig:/config` |
+| `/datastore` | A folder for temporary data storage. | `localstore:/datastore` |
