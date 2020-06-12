@@ -88,7 +88,8 @@ Here is an example of the default payload sent in a message if no payload config
       "y_max":784,
       "x_max":1209
     }
-  ]
+  ],
+  "formattedPredictions": "dog (97%)"
 }
 ```
 
