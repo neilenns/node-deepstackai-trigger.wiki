@@ -1,24 +1,37 @@
 ## Enabling & configuring MQTT
 
-MQTT is enabled by uncommenting the `- mqtt` line in the `docker-compose.yml` file. See the comment above
+MQTT is enabled by un-commenting the `- mqtt` line in the `docker-compose.yml` file. See the comment above
 the line in the file to be sure the right line is changed.
 
 MQTT is configured using the _mqtt.conf_ file. The following properties are supported:
 
-| Property           | Description                                                                                                                                                                                               | Example                       |
-| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------- |
+| Property             | Description                                                                                                                                                                                               | Example                       |
+| -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------- |
 | `uri`                | Required. The address of the MQTT server.                                                                                                                                                                 | `"mqtt://192.168.1.100:1883"` |
 | `username`           | Optional. The username to log into the server with.                                                                                                                                                       | `"mqttuser"`                  |
 | `password`           | Optional. The password to log into the server with.                                                                                                                                                       | `"mqttpass"`                  |
 | `rejectUnauthorized` | Optional. Default true. Controls whether connections to mqtts:// servers should allow self-signed certificates. Set to false if your MQTT certificates are self-signed and are getting connection errors. | `false`                       |
-| `statusTopic` | Optional. The topic to send status messages to. Defaults to `node-deepstack-ai/status`. | `"aimotion/status"` |
+| `statusTopic`        | Optional. The topic to send status messages to. Defaults to `node-deepstack-ai/status`.                                                                                                                   | `"aimotion/status"`           |
 
 The only authentication method currently supported is basic.
 
-When MQTT is enabled two status messages are automatically sent: a LWT message of `"status": "offline"` and a message after every file processed that contains the following JSON payload:
+When MQTT is enabled status messages are automatically sent that report the health of the server. These messages
+are useful in conjunction with MQTT binary sensors in Home Assistant to monitor whether the server is running
+and send notifications to people if it goes down for some reason.
+
+### Online status message after successful startup
 
 ```javascript
 {
+   "state": "online"
+}
+```
+
+### Online status message after each image is processed
+
+```javascript
+{
+   "state": "online",
    "triggeredCount": 5
    "analyzedFilesCount": 60
 }
@@ -26,9 +39,26 @@ When MQTT is enabled two status messages are automatically sent: a LWT message o
 
 `triggeredCount` is the total number of times a trigger met all the defined requirements and fired its registered handlers. `analyzedFilesCount` is the total number of times a trigger evaluated an image. Note: if multiple triggers are registered for the same `watchPattern` then each trigger will increment the analyzed file count.
 
+### Offline status message after failed startup
+
+```javascript
+{
+   "state": "offline",
+   "details": "error details included here"
+}
+```
+
+### Offline status in LWT message
+
+```javascript
+{
+   "state": "offline"
+}
+```
+
 ## Enabling & configuring Telegram
 
-Telegram is enabled by uncommenting the `- telegram` line in the `docker-compose.yml` file. See the comment above
+Telegram is enabled by un-commenting the `- telegram` line in the `docker-compose.yml` file. See the comment above
 the line in the file to be sure the right line is changed.
 
 Telegram is configured using the _telegram.conf_ file. The following properties are supported:
