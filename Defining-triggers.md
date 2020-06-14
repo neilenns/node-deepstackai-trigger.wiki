@@ -116,7 +116,7 @@ variables are supported:
 
 | Variable name        | Description                                                                                                  | Example                                    |
 | -------------------- | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------ |
-| baseFileName         | The base filename of the image that fired the trigger.                                                       | `FrontDoorSD_20200523-074700.jpg`          |
+| baseName | The base filename of the image that fired the trigger.                                                       | `FrontDoorSD_20200523-074700.jpg`          |
 | fileName             | The full filename of the image that fired the trigger.                                                       | `/aiinput/FrontDoorSD_20200523-074700.jpg` |
 | formattedPredictions | A formatted version of the predictions that cuased the trigger to fire, suitable for presentation to a user. | `dog (96%), person (88%)`                  |
 | name                 | The name of the trigger that fired.                                                                          | `Front door`                               |
