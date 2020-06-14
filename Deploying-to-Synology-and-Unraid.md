@@ -6,6 +6,9 @@ Deepstack AI running (perhaps as another Docker container on the Synology or Unr
 1. Download the `node-deepstackai-trigger:latest` image
 2. Configure a container using the image with the correct environment variables and volume mounts
 
+To simplify communication between this image and the Deepstack AI image it is highly recommended to run
+the two containers together in the same stack.
+
 ### Required environment variables
 
 The following environment variables must be configured on the container:
