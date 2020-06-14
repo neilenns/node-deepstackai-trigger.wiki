@@ -24,7 +24,7 @@ The following environment variables are optional for the container configuation:
 
 | Environment variable  | Description                                                                                                                                                                            | Example |
 | --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
-| `DISABLE_ANNOTATIONS` | Disables the annotated image generation and web server. Default `false`.                                                                                                               | `true`  |
+| `DISABLE_ANNOTATIONS` | When set to any value disables the annotated image generation and web server. Default undefined (enabled)..                                                                            | `true`  |
 | `PORT`                | The port for the local web server that provides access to annotated images. Default `4242`. If changing this don't forget to also expose the port in Docker's container configuration. | `5080`  |
 | `PURGE_AGE`           | The length of time, in minutes, an annotated image in temporary storage must go without being accessed before being purged. Default `60`.                                              | `120`   |
 | `PURGE_INTERVAL`      | Controls how long the system waits between purges of temporary annotated image storage, in minutes. Default `30`.                                                                      | `10`    |
