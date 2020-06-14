@@ -93,16 +93,21 @@ Here is an example of the default payload sent in a message if no payload config
 }
 ```
 
+The `basename` property can be used to retrieve an image with prediction annotations from the system's built-in web server. The server runs by default on port `4242` and the
+images are available in the root directory. For example, from a broswer running on the same machine as the Docker containers `http://localhost:4242/Dog_20200523-075000.jpg`
+would return the annotated image for the above MQTT message.
+
 ### Defining Telegram handlers
 
 A Telegram handler sends message with the photo that triggered the event. See [Configuring Telegram](https://github.com/danecreekphotography/node-deepstackai-trigger/wiki/Configuration#enabling--configuring-telegram)
 for details on how to obtain chatIds.
 
-| Property     | Description                                                                                                                                                                                                                                                                                                | Example                              |
-| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------ |
-| caption      | Optional. A caption to send in the message along with the photo that fired the trigger. Supports [mustache templates](#Mustache-templates).                                                                                                                                                                | `"{{name}}: {{formattedPredictions}}"` |
-| chatIds      | Required. An array of chatIds to message when the trigger fires.                                                                                                                                                                                                                                           | `[123123, 227352]`                   |
-| cooldownTime | Optional. Default 0. Specifies the length of time in seconds that have to pass between detected images for the chat messages to get sent again. This is independent from the cooldownTime specified for the overall trigger, and allows the trigger to fire more often overall than the Telegram messages. | `60`                                 |
+| Property      | Description                                                                                                                                                                                                                                                                                                | Example                                |
+| ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------- |
+| caption       | Optional. A caption to send in the message along with the photo that fired the trigger. Supports [mustache templates](#Mustache-templates).                                                                                                                                                                | `"{{name}}: {{formattedPredictions}}"` |
+| chatIds       | Required. An array of chatIds to message when the trigger fires.                                                                                                                                                                                                                                           | `[123123, 227352]`                     |
+| cooldownTime  | Optional. Default 0. Specifies the length of time in seconds that have to pass between detected images for the chat messages to get sent again. This is independent from the cooldownTime specified for the overall trigger, and allows the trigger to fire more often overall than the Telegram messages. | `60`                                   |
+| annotateImage | Optional. If true the image sent in the message is annotated with the identified objects and confidence percentage. Default false.                                                                                                                                                                         | `true`                                 |
 
 ## Mustache templates
 
