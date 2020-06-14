@@ -19,12 +19,13 @@ The following environment variables must be configured on the container:
 
 The following environment variables are optional for the container configuation:
 
-| Environment variable | Description                                                                                                                                                                          | Example |
-| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------- |
-| `PORT`               | The port for the local web server that provides access to annotated images. Default 4242. If changing this don't forget to also expose the port in Docker's container configuration. | `5080`  |
-| `PURGE_AGE`          | The length of time, in minutes, an annotated image in temporary storage must go without being accessed before being purged. Default 60.                                              | `120`   |
-| `PURGE_INTERVAL`     | Controls how long the system waits between purges of temporary annotated image storage, in minutes. Default 30.                                                                      | `10`    |
-| `VERBOSE`            | Controls the level of output logging. If `false` or omitted then only startup messages, warnings, errors, and successful AI detection are logged.                                    | `true`  |
+| Environment variable  | Description                                                                                                                                                                            | Example |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| `DISABLE_ANNOTATIONS` | Disables the annotated image generation and web server. Default `false`.                                                                                                               | `true`  |
+| `PORT`                | The port for the local web server that provides access to annotated images. Default `4242`. If changing this don't forget to also expose the port in Docker's container configuration. | `5080`  |
+| `PURGE_AGE`           | The length of time, in minutes, an annotated image in temporary storage must go without being accessed before being purged. Default `60`.                                              | `120`   |
+| `PURGE_INTERVAL`      | Controls how long the system waits between purges of temporary annotated image storage, in minutes. Default `30`.                                                                      | `10`    |
+| `VERBOSE`             | Controls the level of output logging. If `false` or omitted then only startup messages, warnings, errors, and successful AI detection are logged.                                      | `true`  |
 
 ### Required volume mounts
 
