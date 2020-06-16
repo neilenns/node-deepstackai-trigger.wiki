@@ -79,6 +79,7 @@ Here is an example of the default payload sent in a message if no payload config
 {
   "fileName":"/images/Dog_20200523-075000.jpg",
   "basename":"Dog_20200523-075000.jpg",
+  "name": "Dog detector",
   "predictions":[
     {
       "confidence":0.9681682,
