@@ -82,3 +82,17 @@ steps. Here's what you need to do:
 {"ok":true,"result":[{"update_id":297596982,
 "message":{"message_id":2,"from":{"id":12345,"is_bot":false,"first_name":"Neil","last_name":"Enns","language_code":"en"},"chat":{"id":12345,"first_name":"Neil","last_name":"Enns","type":"private"},"date":1590551469,"text":"hi"}}]}
 ```
+
+## Enabling & configuring Pushover
+
+Pushover is enabled by un-commenting the `- pushover` line in the `docker-compose.yml` file. See the comment above
+the line in the file to be sure the right line is changed.
+
+Pushover is configured using the _pushover.conf_ file. The following properties are supported:
+
+| Property | Description                                            | Example                  |
+| -------- | ------------------------------------------------------ | ------------------------ |
+| apiKey   | Required. The apiKey token for your Pushover app.      | `"asdflj234xvnmwekl234"` |
+| userKey  | Required. The userKey token for your Pushover account. | `"4dkgj34sdfn430234"`    |
+
+The apiKey is created at the [Pushover apps page](https://pushover.net/apps/build).
