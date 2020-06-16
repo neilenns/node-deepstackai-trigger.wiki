@@ -80,6 +80,7 @@ Here is an example of the default payload sent in a message if no payload config
   "fileName":"/images/Dog_20200523-075000.jpg",
   "basename":"Dog_20200523-075000.jpg",
   "name": "Dog detector",
+  "analysisDurationMs": 936,
   "predictions":[
     {
       "confidence":0.9681682,
@@ -129,6 +130,7 @@ variables are supported:
 
 | Variable name        | Description                                                                                                  | Example                                    |
 | -------------------- | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------ |
+| analysisDurationMs   | The number of milliseconds it took to analyze the image.                                                     | 936                                        |
 | baseName             | The base filename of the image that fired the trigger.                                                       | `FrontDoorSD_20200523-074700.jpg`          |
 | fileName             | The full filename of the image that fired the trigger.                                                       | `/aiinput/FrontDoorSD_20200523-074700.jpg` |
 | formattedPredictions | A formatted version of the predictions that cuased the trigger to fire, suitable for presentation to a user. | `dog (96%), person (88%)`                  |
