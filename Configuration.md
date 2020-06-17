@@ -11,6 +11,7 @@ MQTT is configured using the _mqtt.conf_ file. The following properties are supp
 | `username`           | Optional. The username to log into the server with.                                                                                                                                                       | `"mqttuser"`                  |
 | `password`           | Optional. The password to log into the server with.                                                                                                                                                       | `"mqttpass"`                  |
 | `rejectUnauthorized` | Optional. Default true. Controls whether connections to mqtts:// servers should allow self-signed certificates. Set to false if your MQTT certificates are self-signed and are getting connection errors. | `false`                       |
+| `retain`             | Optional. Default false. If true all MQTT messages are sent with the retain flag on.                                                                                                                      | `true`                        |
 | `statusTopic`        | Optional. The topic to send status messages to. Defaults to `node-deepstack-ai/status`.                                                                                                                   | `"aimotion/status"`           |
 
 The only authentication method currently supported is basic.
