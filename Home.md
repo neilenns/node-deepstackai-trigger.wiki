@@ -50,6 +50,7 @@ The [project wiki](https://github.com/danecreekphotography/node-deepstackai-trig
 - [Deploying to Synology or Unraid](https://github.com/danecreekphotography/node-deepstackai-trigger/wiki/Deploying-to-Synology-and-Unraid)
 - [Integrating with BlueIris](https://github.com/danecreekphotography/node-deepstackai-trigger/wiki/Integrating-with-BlueIris)
 - [Integrating with HomeAssistant](https://github.com/danecreekphotography/node-deepstackai-trigger/wiki/Integrating-with-HomeAssistant)
+- [REST API](https://github.com/danecreekphotography/node-deepstackai-trigger/wiki/REST-API)
 - [Troubleshooting](https://github.com/danecreekphotography/node-deepstackai-trigger/wiki/Troubleshooting)
 
 ## Supported Docker image tags
