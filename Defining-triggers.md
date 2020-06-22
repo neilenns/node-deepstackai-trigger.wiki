@@ -112,6 +112,10 @@ for details on how to obtain chatIds.
 | `chatIds`       | Required. An array of chatIds to message when the trigger fires.                                                                                                                                                                                                                                           | `[123123, 227352]`                     |
 | `cooldownTime`  | Optional. Default 0. Specifies the length of time in seconds that have to pass between detected images for the chat messages to get sent again. This is independent from the cooldownTime specified for the overall trigger, and allows the trigger to fire more often overall than the Telegram messages. | `60`                                   |
 
+### Defining Pushbullet handlers
+
+Coming soon!
+
 ### Defining Pushover handlers
 
 A Pushover handler sends message with the photo that triggered the event.
