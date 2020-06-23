@@ -15,6 +15,7 @@ The following settings are available for general system configuration:
 | `purgeAge`          | The length of time, in minutes, an annotated image in temporary storage must go without being accessed before being purged. Optional. Default `60`.                                                                          | `120`                                                                                                                                              |
 | `purgeInterval`     | Controls how long the system waits between purges of temporary annotated image storage, in minutes. Optional. Default `30`.                                                                                                  | `10`                                                                                                                                               |
 | `verbose`           | Controls the level of output logging. If `false` or omitted then only startup messages, warnings, errors, and successful AI detection are logged. Optional. Default `false`.                                                 | `true`                                                                                                                                             |
+| `pushbullet`        | Configuration for sending Pushbullet messages. Optional.                                                                                                                                                                     | [See below](https://github.com/danecreekphotography/node-deepstackai-trigger/wiki/Configuration#enabling--configuring-pushbullet).                 |
 | `pushover`          | Configuration for sending Pushover messages. Optional.                                                                                                                                                                       | [See below](https://github.com/danecreekphotography/node-deepstackai-trigger/wiki/Configuration#enabling--configuring-pushover).                   |
 | `telegram`          | Configuration for sending Telegram bot messages. Optional.                                                                                                                                                                   | [See below](https://github.com/danecreekphotography/node-deepstackai-trigger/wiki/Configuration#Example-configuration-for-telegram-integration).   |
 
@@ -116,6 +117,24 @@ steps. Here's what you need to do:
 ```json
 "telegram" : {
    "botToken": "123987123:adfk2893r7akdskanfsdalskf",
+}
+```
+
+## Enabling & configuring Pushbullet
+
+Pushbullet is enabled by adding a `pushbullet` property to `settings.json`. The following options are supported:
+
+| Property      | Description                                             | Example                |
+| ------------- | ------------------------------------------------------- | ---------------------- |
+| `accessToken` | Required. The access token for your Pushbullet account. | `"o.asdfxknsdl234sdn"` |
+
+The accessToken is obtained from your [Pushbullet account settings page](https://www.pushbullet.com/#settings).
+
+### Example configuration for pushbullet integration
+
+```json
+"pushbullet" : {
+   "accessToken": "o.asdfxknsdl234sdn",
 }
 ```
 

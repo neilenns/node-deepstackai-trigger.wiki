@@ -114,7 +114,31 @@ for details on how to obtain chatIds.
 
 ### Defining Pushbullet handlers
 
-Coming soon!
+A Pushbullet handler sends message with the photo that triggered the event.
+
+| Property        | Description                                                                                                                                                                                                                                                                                                | Example                      |
+| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------- |
+| `annotateImage` | Optional. If true the image sent in the message is annotated with the identified objects and confidence percentage. Default `false`.                                                                                                                                                                       | `true`                       |
+| `caption`       | Optional. A caption to send in the message along with the photo that fired the trigger. Supports [mustache templates](#Mustache-templates).                                                                                                                                                                | `"{{formattedPredictions}}"` |
+| `cooldownTime`  | Optional. Default 0. Specifies the length of time in seconds that have to pass between detected images for the chat messages to get sent again. This is independent from the cooldownTime specified for the overall trigger, and allows the trigger to fire more often overall than the Pushover messages. | `60`                         |
+| `title`         | Optional. A title to send in the message along with the photo that fired the trigger. Supports [mustache templates](#Mustache-templates).                                                                                                                                                                  | `"{{name}}"`                 |
+
+### Sample default Pushbullet handler
+
+Since all properties are optional the entry to create a Pushbullet handler that uses all the defaults is simply an empty object:
+
+```javascript
+"pushbullet": {}
+```
+
+### Sample Pushbullet handler with optional settings
+
+```javascript
+"pushbullet": {
+  "caption": "{{formattedPredictions}}",
+  "title": "Motion detected on {{name}}"
+}
+```
 
 ### Defining Pushover handlers
 
