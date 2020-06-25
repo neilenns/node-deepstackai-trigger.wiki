@@ -94,11 +94,14 @@ Here is an example of the default payload sent in a message if no payload config
   ],
   "formattedPredictions": "dog (97%)",
   "state": "on"
+  "triggeredCount": 50,
+  "analyzedFileCount": 1042,
+  "formattedStatistics": "Triggered count: 50 Analyzed file count: 1042"
 }
 ```
 
 The `basename` property can be used to retrieve an image with prediction annotations from the system's built-in web server. The server runs by default on port `4242` and the
-images are available in the root directory. For example, from a broswer running on the same machine as the Docker containers `http://localhost:4242/Dog_20200523-075000.jpg`
+images are available in the `annotations` directory. For example, from a browser running on the same machine as the Docker containers `http://localhost:4242/annotations/Dog_20200523-075000.jpg`
 would return the annotated image for the above MQTT message.
 
 ### Defining Telegram handlers
@@ -158,12 +161,15 @@ A Pushover handler sends message with the photo that triggered the event.
 The `triggerUris`, `payload`, and `caption` properties support mustache templates to insert data from the trigger. The following
 variables are supported:
 
-| Variable name          | Description                                                                                                  | Example                                    |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------ |
-| `analysisDurationMs`   | The number of milliseconds it took to analyze the image.                                                     | 936                                        |
-| `baseName`             | The base filename of the image that fired the trigger.                                                       | `FrontDoorSD_20200523-074700.jpg`          |
-| `fileName`             | The full filename of the image that fired the trigger.                                                       | `/aiinput/FrontDoorSD_20200523-074700.jpg` |
-| `formattedPredictions` | A formatted version of the predictions that cuased the trigger to fire, suitable for presentation to a user. | `dog (96%), person (88%)`                  |
-| `name`                 | The name of the trigger that fired.                                                                          | `Front door`                               |
-| `predictions`          | An JSON-stringified array of prediction objects that caused the trigger to fire.                             |                                            |
-| `state`                | The state of the trigger. This will always be the value `on`.                                                | `on`                                       |
+| Variable name          | Description                                                                                                  | Example                                         |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------ | ----------------------------------------------- |
+| `analysisDurationMs`   | The number of milliseconds it took to analyze the image.                                                     | `936`                                           |
+| `analyzedFileCount`    | The number of files analyzed by the trigger.                                                                 | `1042`                                          |
+| `baseName`             | The base filename of the image that fired the trigger.                                                       | `FrontDoorSD_20200523-074700.jpg`               |
+| `fileName`             | The full filename of the image that fired the trigger.                                                       | `/aiinput/FrontDoorSD_20200523-074700.jpg`      |
+| `formattedPredictions` | A formatted version of the predictions that cuased the trigger to fire, suitable for presentation to a user. | `dog (96%), person (88%)`                       |
+| `formattedStatistics`  | A formatted version of the triggeredCount and analyzedFileCount, suitable for presentation to a user.        | `Triggered count: 50 Analyzed file count: 1042` |
+| `name`                 | The name of the trigger that fired.                                                                          | `Front door`                                    |
+| `predictions`          | An JSON-stringified array of prediction objects that caused the trigger to fire.                             |                                                 |
+| `state`                | The state of the trigger. This will always be the value `on`.                                                | `on`                                            |
+| `triggeredCount`       | The number of times the trigger matched all the requirements to activate.                                    | `50`                                            |
