@@ -40,6 +40,9 @@ that report the health of the server. These messages are useful in conjunction w
 to monitor whether the server is running and send notifications to people if it goes down for some reason.
 Additionally statistics for each trigger are published to the `node-deepstackai-trigger/statistics` topics.
 
+Triggers can also be activated via MQTT messages with the `node-deepstackai-trigger/motion` topic and a JSON body with `name`
+set to the name of the trigger. When activated this way the trigger will attempt to download an image to analyze from the `snapshotUri` specified on the trigger.
+
 ### Example configuration for basic MQTT integration
 
 ```json
@@ -63,9 +66,10 @@ Additionally statistics for each trigger are published to the `node-deepstackai-
 
 ```javascript
 {
+   "analyzedFilesCount": 60
+   "formattedStatistics": "Triggered count: 5 Analyzed count: 60",
    "state": "online",
    "triggeredCount": 5
-   "analyzedFilesCount": 60
 }
 ```
 
@@ -87,6 +91,23 @@ Additionally statistics for each trigger are published to the `node-deepstackai-
    "state": "offline"
 }
 ```
+
+### Sample statistics message sent to `node-deepstackai-trigger/statistics`
+
+````javascript
+{
+   "analyzedFilesCount": 10,
+   "formattedStatistics": "Triggered count: 2 Analyzed count: 10",
+   "name": "FrontDoorSD",
+   "triggeredCount": 2,
+}
+### Sample message payload for a `node-deepstackai-trigger/motion` message
+
+```javascript
+{
+   "name": "FrontDoorSD"
+}
+````
 
 ## Enabling & configuring Telegram
 
