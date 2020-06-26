@@ -7,7 +7,7 @@ The following settings are available for general system configuration:
 
 | Property            | Description                                                                                                                                                                                                                  | Example                                                                                                                                            |
 | ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `awaitWriteFinish`  | Optional. Waits for writes to finish before analyzing images. This is useful if the images live on a network drive that's mounted to Docker, but comes with a performance penalty. Disabled by default. | `true` |
+| `awaitWriteFinish`  | Optional. Waits for writes to finish before analyzing images. This is useful if the images live on a network drive that's mounted to Docker, but comes with a performance penalty. Disabled by default.                      | `true`                                                                                                                                             |
 | `deepstackUri`      | Required. The address of the Deepstack AI server.                                                                                                                                                                            | `http://deepstack-ai:5000/`                                                                                                                        |
 | `enableAnnotations` | Turns on writing annotated images to local storage for use in outbound messages. Automatically enables the internal web server as well. Optional. Default `false`.                                                           | `true`                                                                                                                                             |
 | `enableWebServer`   | Turns on the internal web server, bound to port `4242` by default. This is necessary if you want to use the [REST API](https://github.com/danecreekphotography/node-deepstackai-trigger/wiki/REST-API) to activate triggers. | `true`                                                                                                                                             |
@@ -35,9 +35,10 @@ MQTT is enabled by adding an `mqtt` property to `settings.json`. The following o
 
 The only authentication method currently supported is basic.
 
-When MQTT is enabled status messages are automatically sent that report the health of the server. These messages
-are useful in conjunction with MQTT binary sensors in Home Assistant to monitor whether the server is running
-and send notifications to people if it goes down for some reason.
+When MQTT is enabled status messages are automatically sent to the `node-deepstackai-trigger/status` topic
+that report the health of the server. These messages are useful in conjunction with [MQTT binary sensors in Home Assistant](https://github.com/danecreekphotography/node-deepstackai-trigger/wiki/Integrating-with-Home-Assistant)
+to monitor whether the server is running and send notifications to people if it goes down for some reason.
+Additionally statistics for each trigger are published to the `node-deepstackai-trigger/statistics` topics.
 
 ### Example configuration for basic MQTT integration
 

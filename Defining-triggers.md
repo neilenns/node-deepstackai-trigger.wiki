@@ -94,9 +94,6 @@ Here is an example of the default payload sent in a message if no payload config
   ],
   "formattedPredictions": "dog (97%)",
   "state": "on"
-  "triggeredCount": 50,
-  "analyzedFileCount": 1042,
-  "formattedStatistics": "Triggered count: 50 Analyzed file count: 1042"
 }
 ```
 
