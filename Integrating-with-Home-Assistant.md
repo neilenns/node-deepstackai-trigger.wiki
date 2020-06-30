@@ -11,8 +11,8 @@ name: "Front door motion"
 state_topic: "aimotion/triggers/FrontDoor"
 payload_on: "on"
 payload_off: "off"
-value_template: "{{value_json.state}}
-"
+value_template: "{{value_json.state}}"
+json_attributes_topic: "aimotion/triggers/FrontDoor"
 ```
 
 Simply replace the `state_topic` value with the topic specified in your [`triggers.conf` file](https://github.com/danecreekphotography/node-deepstackai-trigger/wiki/Defining-triggers#defining-mqtt-handlers). The length of time required before the `off` status is reported can be configured with the `offDelay` property on the trigger configuration.
