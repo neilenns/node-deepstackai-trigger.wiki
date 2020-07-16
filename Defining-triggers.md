@@ -29,10 +29,10 @@ trigger then the trigger won't fire.
 
 | Property   | Description                                                           | Example |
 | ---------- | --------------------------------------------------------------------- | ------- |
-| `xMinimum` | Required. The left position of the top left corner of the mask.       | `20`    |
-| `yMinimum` | Required. The top position of the top left corner of the mask.        | `30`    |
-| `xMaximum` | Required. The right position of the bottom right corner of the mask.  | `100`   |
-| `yMaximum` | Required. The bottom position of the bottom right corner of the mask. | `200`   |
+| `xMinimum` | Required. The x position of the top left corner of the mask.       | `20`    |
+| `yMinimum` | Required. The y position of the top left corner of the mask.        | `30`    |
+| `xMaximum` | Required. The x position of the bottom right corner of the mask.  | `100`   |
+| `yMaximum` | Required. The y position of the bottom right corner of the mask. | `200`   |
 
 ### Defining trigger thresholds
 
