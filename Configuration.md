@@ -50,7 +50,7 @@ set to the name of the trigger. When activated this way the trigger will attempt
    "uri": "mqtt://192.168.1.100:1883",
    "username": "user",
    "password": "pass",
-   "retain: true
+   "retain": true
 }
 ```
 
